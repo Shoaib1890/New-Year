@@ -1,12 +1,12 @@
-import React, { useState, useEffect } from 'react';
-import LandingPage from './components/LandingPage';
-import ActivityPage from './components/ActivityPage';
-import ChillZone from './components/ChillZone';
-import CardsSection from './components/CardsSection';
-import FinalLetter from './components/FinalLetter';
-import CherryBlossoms from './components/CherryBlossoms';
-import ButterflyGif from './imgs/butterflies.gif'; // Ensure this path is correct
-import './App.css';
+import React, { useState, useEffect } from "react";
+import LandingPage from "./components/LandingPage";
+import ActivityPage from "./components/ActivityPage";
+import ChillZone from "./components/ChillZone";
+import CardsSection from "./components/CardsSection";
+import FinalLetter from "./components/FinalLetter";
+import CherryBlossoms from "./components/CherryBlossoms";
+import ButterflyGif from "./imgs/butterflies.gif"; // Ensure this path is correct
+import "./App.css";
 
 function App() {
   const [showIntro, setShowIntro] = useState(true);
@@ -20,14 +20,20 @@ function App() {
     }, 2000);
 
     return () => clearTimeout(timer);
-  }, []); 
-  
+  }, []);
+
   const pages = [
     <LandingPage onEnter={() => goToPage(1)} />,
     <ActivityPage onNext={() => goToPage(2)} />,
     <ChillZone onNext={() => goToPage(3)} />,
     <CardsSection onNext={() => goToPage(4)} />,
-    <FinalLetter onRestart={() => { setShowIntro(true); setTimeout(() => setShowIntro(false), 3000); setCurrentPage(0); }} />
+    <FinalLetter
+      onRestart={() => {
+        setShowIntro(true);
+        setTimeout(() => setShowIntro(false), 3000);
+        setCurrentPage(0);
+      }}
+    />,
   ];
 
   const goToPage = (pageIndex: number) => {
@@ -42,18 +48,20 @@ function App() {
     <div className="app">
       {/* Butterfly GIF Intro */}
       {showIntro && (
-        <div className={`butterfly-intro-overlay ${!showIntro ? 'fade-out' : ''}`}>
+        <div
+          className={`butterfly-intro-overlay ${!showIntro ? "fade-out" : ""}`}
+        >
           <CherryBlossoms />
-          <img 
+          <img
             src={ButterflyGif}
-            alt="butterfly" 
+            alt="butterfly"
             className="butterfly-gif"
             onError={(e) => {
               // Fallback: show animated emoji if GIF fails to load
-              e.currentTarget.style.display = 'none';
-              const fallback = document.createElement('div');
-              fallback.className = 'butterfly-emoji-fallback';
-              fallback.textContent = '🦋';
+              e.currentTarget.style.display = "none";
+              const fallback = document.createElement("div");
+              fallback.className = "butterfly-emoji-fallback";
+              fallback.textContent = "🦋";
               e.currentTarget.parentElement?.appendChild(fallback);
             }}
           />
@@ -62,18 +70,18 @@ function App() {
 
       {/* Enhanced dreamy gradient background */}
       <div className="dreamy-bg" />
-      
+
       {/* Floating subtle particles */}
       <div className="floating-particles" aria-hidden="true">
         {Array.from({ length: 15 }).map((_, i) => (
-          <div 
+          <div
             key={i}
             className="particle"
             style={{
               left: `${Math.random() * 100}%`,
               top: `${Math.random() * 100}%`,
               animationDelay: `${Math.random() * 20}s`,
-              animationDuration: `${15 + Math.random() * 10}s`
+              animationDuration: `${15 + Math.random() * 10}s`,
             }}
           />
         ))}
@@ -85,22 +93,42 @@ function App() {
       {/* Animated decorative icons (background only) */}
       <div className="bg-icons" aria-hidden="true">
         {/* star */}
-        <svg className="icon icon-star icon-1" viewBox="0 0 24 24" fill="#FFF7A1" xmlns="http://www.w3.org/2000/svg">
+        <svg
+          className="icon icon-star icon-1"
+          viewBox="0 0 24 24"
+          fill="#FFF7A1"
+          xmlns="http://www.w3.org/2000/svg"
+        >
           <path d="M12 2l2.39 4.84L19 8.1l-3.5 3.41.82 5.04L12 15.77 7.68 16.55l.82-5.04L5 8.1l4.61-1.26L12 2z" />
         </svg>
 
         {/* cloud - fixed path */}
-        <svg className="icon icon-cloud icon-2" viewBox="0 0 24 24" fill="#B0E0E6" xmlns="http://www.w3.org/2000/svg">
+        <svg
+          className="icon icon-cloud icon-2"
+          viewBox="0 0 24 24"
+          fill="#B0E0E6"
+          xmlns="http://www.w3.org/2000/svg"
+        >
           <path d="M18.5 12c1.38 0 2.5 1.12 2.5 2.5S19.88 17 18.5 17H6.5C4.57 17 3 15.43 3 13.5S4.57 10 6.5 10c.28 0 .5-.22.5-.5C7 6.36 9.36 4 12.5 4S18 6.36 18 9.5c0 .28.22.5.5.5z" />
         </svg>
 
         {/* sparkle */}
-        <svg className="icon icon-sparkle icon-3" viewBox="0 0 24 24" fill="#FFD1DC" xmlns="http://www.w3.org/2000/svg">
+        <svg
+          className="icon icon-sparkle icon-3"
+          viewBox="0 0 24 24"
+          fill="#FFD1DC"
+          xmlns="http://www.w3.org/2000/svg"
+        >
           <path d="M12 2l1.5 3.5L17 7l-3.5 1L12 12l-1.5-4L7 7l3.5-1L12 2z" />
         </svg>
 
         {/* small star */}
-        <svg className="icon icon-star icon-4" viewBox="0 0 24 24" fill="#CDB4DB" xmlns="http://www.w3.org/2000/svg">
+        <svg
+          className="icon icon-star icon-4"
+          viewBox="0 0 24 24"
+          fill="#CDB4DB"
+          xmlns="http://www.w3.org/2000/svg"
+        >
           <path d="M12 2l2.39 4.84L19 8.1l-3.5 3.41.82 5.04L12 15.77 7.68 16.55l.82-5.04L5 8.1l4.61-1.26L12 2z" />
         </svg>
 
@@ -111,7 +139,11 @@ function App() {
         <div className="sparkle-text-2">🌸</div>
       </div>
 
-      <div className={`page-container ${isTransitioning ? 'transitioning' : ''} ${showIntro ? 'hidden' : ''}`}>
+      <div
+        className={`page-container ${isTransitioning ? "transitioning" : ""} ${
+          showIntro ? "hidden" : ""
+        }`}
+      >
         {pages[currentPage]}
       </div>
 

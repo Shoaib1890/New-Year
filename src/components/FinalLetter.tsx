@@ -17,7 +17,13 @@ export default function FinalLetter({ onRestart }: FinalLetterProps) {
 
   // kiss animation state: store an array of kiss particles to render
   const [kisses, setKisses] = useState<
-    { id: number; left: number; delay: number; size: number; rotation: number }[]
+    {
+      id: number;
+      left: number;
+      delay: number;
+      size: number;
+      rotation: number;
+    }[]
   >([]);
   const kissIdRef = useRef(0);
 
@@ -120,7 +126,9 @@ export default function FinalLetter({ onRestart }: FinalLetterProps) {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#fff0f4]/75">
           <div className="flex flex-col items-center gap-3">
             <div className="text-7xl animate-seal-spin">💌</div>
-            <div className="text-sm text-[#9a4c73]">{textConfig.finalLetter.sealingText}</div>
+            <div className="text-sm text-[#9a4c73]">
+              {textConfig.finalLetter.sealingText}
+            </div>
           </div>
         </div>
       )}
@@ -138,34 +146,38 @@ export default function FinalLetter({ onRestart }: FinalLetterProps) {
                 <div className="w-10 h-10 rounded-full bg-[#f04299] flex items-center justify-center text-white shadow-md">
                   <Mail size={18} />
                 </div>
-                <h3 className="text-xl sm:text-2xl font-extrabold text-[#1b0d14]">{textConfig.finalLetter.title}</h3>
+                <h3 className="text-xl sm:text-2xl font-extrabold text-[#1b0d14]">
+                  {textConfig.finalLetter.title}
+                </h3>
               </div>
             </div>
 
             <article className="handwriting text-sm sm:text-base text-[#1b0d14] leading-relaxed space-y-4">
-              <p className="text-[#f04299] font-semibold">{textConfig.finalLetter.letterGreeting}</p>
-
-              <p>
-                {textConfig.finalLetter.letterParagraphs[0]}
+              <p className="text-[#f04299] font-semibold">
+                {textConfig.finalLetter.letterGreeting}
               </p>
+
+              <p>{textConfig.finalLetter.letterParagraphs[0]}</p>
 
               <p className="text-[#7fbcd9]">
                 {textConfig.finalLetter.letterParagraphs[1]}
               </p>
 
-              <p>
-                {textConfig.finalLetter.letterParagraphs[2]}
-              </p>
+              <p>{textConfig.finalLetter.letterParagraphs[2]}</p>
 
               <p className="text-[#cdb4db]">
                 {textConfig.finalLetter.letterParagraphs[3]}
               </p>
 
-              <p className="text-[#f04299] font-medium">{textConfig.finalLetter.letterParagraphs[4]}</p>
+              <p className="text-[#f04299] font-medium">
+                {textConfig.finalLetter.letterParagraphs[4]}
+              </p>
             </article>
 
             <div className="mt-6 flex flex-col sm:flex-row justify-between gap-3 items-center">
-              <div className="text-xs text-[#9a4c73]">{textConfig.finalLetter.sealingNote}</div>
+              <div className="text-xs text-[#9a4c73]">
+                {textConfig.finalLetter.sealingNote}
+              </div>
               <div className="flex gap-3">
                 <button
                   onClick={() => {
@@ -210,15 +222,20 @@ export default function FinalLetter({ onRestart }: FinalLetterProps) {
             </div>
 
             <div className="text-lg sm:text-xl font-semibold text-[#1b0d14] mb-1">
-              <span className="text-[#c0396f]">{typedText || textConfig.finalLetter.typedDefault}</span>
+              <span className="text-[#c0396f]">
+                {typedText || textConfig.finalLetter.typedDefault}
+              </span>
             </div>
             <div className="text-xs text-[#9a4c73] mb-6">
-              {new Date().toLocaleDateString(textConfig.finalLetter.dateLocale, {
-                weekday: "long",
-                year: "numeric",
-                month: "long",
-                day: "numeric",
-              })}
+              {new Date().toLocaleDateString(
+                textConfig.finalLetter.dateLocale,
+                {
+                  weekday: "long",
+                  year: "numeric",
+                  month: "long",
+                  day: "numeric",
+                }
+              )}
             </div>
 
             <div className="flex flex-col sm:flex-row justify-center gap-3">
